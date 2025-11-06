@@ -1,0 +1,204 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Glitch Effect</title>
+    <style>
+        /* Enhanced CSS for Glitch Effect and Interactive Elements ;) */
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div class="glitch" data-text="GLITCH">GLITCH</div>
+        <div class="interactive">
+            <span class="danger-symbol">☢️</span>
+            <button id="glitchButton">CLICK HERE!</button>
+        </div>
+    </div>
+    <script>
+        // JavaScript for interaction and animation
+    </script>
+</body>
+</html>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bungee+Inline&display=swap');
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #0d0d0d;
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden;
+    animation: background-animation 10s infinite alternate;
+}
+
+@keyframes background-animation {
+    0% { background-color: #0d0d0d; }
+    50% { background-color: #111; }
+    100% { background-color: #0d0d0d; }
+}
+
+#container {
+    text-align: center;
+    position: relative;
+}
+
+.glitch {
+    display: none; /* Hidden initially */
+    position: relative;
+    font-size: 8vw;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #0ff;
+    letter-spacing: 2px;
+    transition: transform 1s ease-in-out;
+    font-family: 'Bungee Inline', cursive;
+    text-shadow: 0 0 5px #ff0, 0 0 10px #ff0, 0 0 15px #f00, 0 0 20px #f00;
+}
+
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    overflow: hidden;
+    clip: rect(0, 900px, 0, 0);
+    opacity: 0.8;
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -3px 0 #f0f, 3px 0 #0ff, -3px 3px #f00;
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -3px 0 #0ff, 3px 0 #f0f, 3px -3px #f00;
+    animation: glitch-anim2 1s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(24px, 9999px, 52px, 0); }
+    10% { clip: rect(87px, 9999px, 99px, 0); }
+    20% { clip: rect(34px, 9999px, 78px, 0); }
+    30% { clip: rect(63px, 9999px, 42px, 0); }
+    40% { clip: rect(12px, 9999px, 15px, 0); }
+    50% { clip: rect(44px, 9999px, 44px, 0); }
+    60% { clip: rect(90px, 9999px, 60px, 0); }
+    70% { clip: rect(29px, 9999px, 50px, 0); }
+    80% { clip: rect(82px, 9999px, 62px, 0); }
+    90% { clip: rect(41px, 9999px, 39px, 0); }
+    100% { clip: rect(0px, 9999px, 66px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(0px, 9999px, 66px, 0); }
+    10% { clip: rect(41px, 9999px, 39px, 0); }
+    20% { clip: rect(82px, 9999px, 62px, 0); }
+    30% { clip: rect(29px, 9999px, 50px, 0); }
+    40% { clip: rect(90px, 9999px, 60px, 0); }
+    50% { clip: rect(44px, 9999px, 44px, 0); }
+    60% { clip: rect(12px, 9999px, 15px, 0); }
+    70% { clip: rect(63px, 9999px, 42px, 0); }
+    80% { clip: rect(34px, 9999px, 78px, 0); }
+    90% { clip: rect(87px, 9999px, 99px, 0); }
+    100% { clip: rect(24px, 9999px, 52px, 0); }
+}
+
+#glitchButton {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 18px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    animation: button-glow 2s infinite alternate;
+    transition: transform 0.5s ease-in-out;
+}
+
+@keyframes button-glow {
+    from { box-shadow: 0 0 10px #ff4d4d, 0 0 20px #ff4d4d; }
+    to { box-shadow: 0 0 20px #ff4d4d, 0 0 40px #ff4d4d; }
+}
+
+#glitchButton:hover {
+    background-color: #ff3333;
+    box-shadow: 0 0 30px #ff3333, 0 0 50px #ff3333;
+}
+
+.danger-symbol {
+    font-size: 3rem;
+    position: relative;
+    display: inline-block;
+    margin-right: 15px;
+    animation: danger-move 2s infinite alternate ease-in-out, danger-swing 1.5s infinite ease-in-out;
+    z-index: 2;
+}
+
+@keyframes danger-move {
+    from { transform: translateY(-5px); }
+    to { transform: translateY(5px); }
+}
+
+@keyframes danger-swing {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(15deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.zoom {
+    animation: zoom-in 1s forwards;
+}
+
+@keyframes zoom-in {
+    from { transform: scale(1); }
+    to { transform: scale(1.5); }
+}
+
+.zoom-out {
+    animation: zoom-out 1s forwards;
+}
+
+@keyframes zoom-out {
+    from { transform: scale(1.2); }
+    to { transform: scale(1); }
+}
+document.getElementById('glitchButton').addEventListener('click', function() {
+    const dangerSymbol = document.querySelector('.danger-symbol');
+    const glitchText = document.querySelector('.glitch');
+    const container = document.getElementById('container');
+
+    // Show the glitch text
+    glitchText.style.display = 'block';
+    
+    // Change to danger smile
+    dangerSymbol.textContent = '☠️';
+    dangerSymbol.style.transform = 'scale(2)';
+
+    // Screen zooms in
+    container.classList.add('zoom');
+    
+    // Show glitch text with new color and font
+    setTimeout(() => {
+        glitchText.style.fontFamily = "'Bungee Inline', cursive";
+        glitchText.style.color = '#ff4d4d';
+        glitchText.style.textShadow = '-3px 0 lime, 3px 0 cyan, -3px 3px orange';
+        glitchText.style.transform = 'scale(1.2)';
+        
+        // Add zoom-out effect
+        container.classList.add('zoom-out');
+    }, 1000);
+});
